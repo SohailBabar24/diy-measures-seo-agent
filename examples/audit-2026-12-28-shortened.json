@@ -1,0 +1,182 @@
+{
+  "_note": "Real output of 28 December 2026, shortened: 3 of 53 pages, and page texts removed. Run without the checks of external links and redirects.",
+  "schema": "diymeasures-seo-agent-audit/1",
+  "runAt": "2026-12-28T19:59:43.549Z",
+  "durationSec": 20,
+  "site": "https://diymeasures.com",
+  "summary": {
+    "siteUp": true,
+    "pagesInSitemap": 53,
+    "pagesOk": 53,
+    "avgResponseMs": 161,
+    "slowestPage": "/privacy-policy/",
+    "liveCheckPassed": true,
+    "brokenInternalLinks": 0,
+    "externalLinksChecked": 0,
+    "externalLinksBroken": 0,
+    "externalLinksUnverified": 0,
+    "orphans": 0,
+    "stagingProtected": null,
+    "certificateDaysLeft": 27,
+    "hstsMaxAgeDays": 365,
+    "issues": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 1
+    }
+  },
+  "certificate": {
+    "host": "diymeasures.com",
+    "issuer": "Anthropic",
+    "validTo": "2027-01-25T18:34:12.000Z",
+    "daysLeft": 27,
+    "authorized": true
+  },
+  "liveCheck": {
+    "passed": true,
+    "errors": [],
+    "notes": [
+      "53 pages in the sitemap checked"
+    ]
+  },
+  "securityHeaders": {
+    "strict-transport-security": "max-age=31536000",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "content-security-policy": null,
+    "x-frame-options": "SAMEORIGIN",
+    "permissions-policy": "present",
+    "content-encoding": "gzip",
+    "cache-control": "public, max-age=0",
+    "server": "LiteSpeed"
+  },
+  "staging": {
+    "status": null,
+    "protected": null
+  },
+  "adsenseReadiness": {
+    "trustPages": {
+      "about": 200,
+      "contact": 200,
+      "privacy": 200,
+      "terms": 200,
+      "disclaimer": 200,
+      "methodology": 200
+    },
+    "adsTxtStatus": 200,
+    "adsTxtHasPublisherLine": false,
+    "adScriptsOnHome": false,
+    "guides": 16,
+    "calculators": 21,
+    "thinPages": [],
+    "contactEmailShown": true
+  },
+  "aiCrawlers": {
+    "GPTBot": "allowed (named)",
+    "OAI-SearchBot": "allowed (named)",
+    "ChatGPT-User": "allowed (named)",
+    "PerplexityBot": "allowed (named)",
+    "ClaudeBot": "allowed (named)",
+    "Claude-SearchBot": "allowed (named)",
+    "Google-Extended": "allowed (named)",
+    "Bingbot": "allowed (default)"
+  },
+  "llmsTxtStatus": 200,
+  "issues": [
+    {
+      "severity": "low",
+      "area": "crawl-index",
+      "message": "16 of 53 sitemap pages have no <lastmod> (/, /about/, /calculators/, /calculators/area-measurement/, ...)",
+      "rows": [
+        48
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "type": "home",
+      "status": 200,
+      "ms": 151,
+      "kb": 61,
+      "title": "Free Home & DIY Calculators | DIY Measures",
+      "titleLen": 42,
+      "description": "Free home and DIY calculators for concrete, gravel, paint, tile, decks and more. Imperial and metric units, with every formula shown. No sign-up.",
+      "descLen": 145,
+      "h1": "DIY calculators that tell you exactly how much material to buy",
+      "h2": 7,
+      "words": 799,
+      "images": 6,
+      "imagesNoAlt": 0,
+      "internalLinks": 47,
+      "externalLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "Organization"
+      ],
+      "dateModified": null,
+      "sitemapLastmod": null,
+      "hasFaq": false
+    },
+    {
+      "path": "/about/",
+      "type": "trust",
+      "status": 200,
+      "ms": 142,
+      "kb": 17,
+      "title": "About DIY Measures | DIY Measures",
+      "titleLen": 33,
+      "description": "Who runs DIY Measures, why the calculators exist, how they are checked against published sources, and how the site is paid for.",
+      "descLen": 127,
+      "h1": "About DIY Measures",
+      "h2": 5,
+      "words": 337,
+      "images": 0,
+      "imagesNoAlt": 0,
+      "internalLinks": 4,
+      "externalLinks": 0,
+      "schemaTypes": [
+        "AboutPage",
+        "WebSite",
+        "Person",
+        "Country",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "dateModified": null,
+      "sitemapLastmod": null,
+      "hasFaq": false
+    },
+    {
+      "path": "/calculators/",
+      "type": "hub",
+      "status": 200,
+      "ms": 154,
+      "kb": 61,
+      "title": "All Home & DIY Calculators | DIY Measures",
+      "titleLen": 41,
+      "description": "Every DIY Measures calculator in one place: concrete, area, landscaping, paint, tile, roofing, decks and fences. Search or browse by category.",
+      "descLen": 142,
+      "h1": "All calculators",
+      "h2": 7,
+      "words": 500,
+      "images": 0,
+      "imagesNoAlt": 0,
+      "internalLinks": 29,
+      "externalLinks": 0,
+      "schemaTypes": [
+        "CollectionPage",
+        "ItemList",
+        "ListItem",
+        "BreadcrumbList"
+      ],
+      "dateModified": null,
+      "sitemapLastmod": null,
+      "hasFaq": false
+    }
+  ],
+  "brokenInternal": [],
+  "external": [],
+  "orphans": []
+}

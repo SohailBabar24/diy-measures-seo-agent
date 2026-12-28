@@ -1,0 +1,95 @@
+# REFERENCE COPY. It is outside .github/workflows on purpose, so it does not run here.
+# In the private repository this layer has been stopped since early December 2026.
+
+name: SEO agent daily audit
+
+# Part of the DIY Measures SEO agent (see README.md).
+# Once every 24 hours it measures the LIVE site https://diymeasures.com: availability, speed,
+# certificate, crawl/index rules, every sitemap page's on-page SEO and content, broken internal
+# and external links, orphans, security headers, staging privacy, AdSense-readiness pages and
+# AI-crawler access. Read-only: it changes nothing on the site.
+#
+# The result is saved as JSON on the branch "agent-data" (audits/YYYY-MM-DD.json and
+# audits/latest.json). The central SEO agent (a daily Claude run) reads it, adds Search Console
+# data, writes the dashboard and the daily report, and updates the checklists.
+# This branch is not deployed anywhere. A red run means a CRITICAL problem (site down,
+# noindex, staging exposed, certificate failure): GitHub e-mails the owner.
+
+on:
+  schedule:
+    - cron: '7 11 * * *' # every day 11:07 UTC (12:07 Copenhagen winter, 13:07 summer), before the 13:17 Claude run (owner's 1-2 PM window)
+  workflow_dispatch:
+
+concurrency:
+  group: seo-agent
+  cancel-in-progress: false
+
+permissions:
+  contents: write # only to push the JSON result to the agent-data branch
+
+env:
+  SITE_URL: https://diymeasures.com
+
+jobs:
+  audit:
+    name: Daily live-site audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - name: Audit the live site
+        id: audit
+        shell: bash
+        run: |
+          set +e
+          node scripts/daily-audit.mjs "$SITE_URL" --out agent-audit.json | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Bing Webmaster API (read-only, only if the owner added BING_API_KEY)
+        if: always()
+        env:
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
+        run: node scripts/bing-api.mjs "$SITE_URL/" --out bing-api.json | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Save the result to the agent-data branch
+        if: always() && hashFiles('agent-audit.json') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DAY=$(date -u +%F)
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$REMOTE" agent-data >/dev/null; then
+            git clone --quiet --depth 1 --branch agent-data "$REMOTE" data
+          else
+            mkdir data && git -C data init -q -b agent-data && git -C data remote add origin "$REMOTE"
+            printf '# agent-data\n\nEvidence written by the SEO agent (not deployed). See README.md on main.\n' > data/README.md
+          fi
+          mkdir -p data/audits
+          cp agent-audit.json "data/audits/${DAY}.json"
+          cp agent-audit.json data/audits/latest.json
+          if [ -f bing-api.json ]; then mkdir -p data/bing && cp bing-api.json "data/bing/${DAY}.json" && cp bing-api.json data/bing/latest.json; fi
+          cd data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -q -m "SEO agent audit ${DAY} (run ${GITHUB_RUN_ID})"
+          git push -q origin agent-data
+
+      - name: Keep the JSON as a run artifact too
+        if: always() && hashFiles('agent-audit.json') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: seo-agent-audit
+          path: agent-audit.json
+          retention-days: 90
+
+      - name: Fail the run only for CRITICAL problems
+        if: steps.audit.outputs.code != '0'
+        run: |
+          echo "::error::The audit found a CRITICAL problem. See the summary above."
+          exit 1
